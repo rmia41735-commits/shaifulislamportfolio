@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+<key>CFBundleName</key><string>SD PLAYER</string>
+<key>CFBundleDisplayName</key><string>SD PLAYER</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>6.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>UILaunchScreen</key><dict/>
+<key>LSSupportsOpeningDocumentsInPlace</key><true/>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeName</key><string>Media</string><key>CFBundleTypeRole</key><string>Viewer</string><key>LSHandlerRank</key><string>Alternate</string>
+<key>LSItemContentTypes</key><array><string>public.movie</string><string>public.audio</string><string>org.matroska.mkv</string><string>public.avi</string><string>org.webmproject.webm</string></array>
+</dict></array>
+<key>UTImportedTypeDeclarations</key><array>
+<dict><key>UTTypeIdentifier</key><string>org.matroska.mkv</string><key>UTTypeConformsTo</key><array><string>public.movie</string></array><key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>mkv</string></array><key>public.mime-type</key><string>video/x-matroska</string></dict></dict>
+<dict><key>UTTypeIdentifier</key><string>org.webmproject.webm</string><key>UTTypeConformsTo</key><array><string>public.movie</string></array><key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><string>webm</string><key>public.mime-type</key><string>video/webm</string></dict></dict>
+</array></dict></plist>
