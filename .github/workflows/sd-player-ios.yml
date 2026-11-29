@@ -1,0 +1,32 @@
+name: SD PLAYER iOS validation
+on:
+  push:
+    branches: [sd-player-ios-v6]
+    paths:
+      - 'sd-player/ios/**'
+      - '.github/workflows/sd-player-ios.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: sd-player/ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          command -v pod || brew install cocoapods
+          xcodebuild -version
+      - name: Generate project
+        run: xcodegen generate
+      - name: Install MobileVLCKit
+        run: pod install
+      - name: Validate plist
+        run: plutil -lint Info.plist
+      - name: Compile unsigned device build
+        run: xcodebuild -workspace SDPlayer.xcworkspace -scheme SDPlayer -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
